@@ -1,0 +1,83 @@
+{
+  "folders": [
+    {
+      "name": "Hangul Transition Graph",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "python.terminal.activateEnvironment": true,
+    "editor.formatOnSave": true,
+    "files.associations": {
+      "*.code-workspace": "jsonc"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Install Dependencies",
+        "type": "shell",
+        "command": "pip install networkx matplotlib numpy",
+        "problemMatcher": []
+      },
+      {
+        "label": "Run Hangul Transition Graph (Clean)",
+        "type": "shell",
+        "command": "python hangul_transition_graph.py",
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      }
+    ]
+  },
+  "_conversation_summary": {
+    "topic": "한글 음절 빈도 및 조건부 전이 확률(Markov Transition Graph) 시각화 프로젝트",
+    "1_background_research": {
+      "syllable_and_jamo_frequency": [
+        "문어체 최빈 음절: 이, 다, 는, 의, 에, 을, 고, 가, 한, 하 (Zipf's Law 분포)",
+        "초성 빈도 1위: ㅇ (이어 ㄱ, ㄴ, ㅅ, ㅈ, ㄷ)",
+        "중성 빈도 1위: ㅏ (단모음이 약 90%)",
+        "종성 빈도: 무받침 약 55~60%, 유받침 중 공명음(ㄴ, ㄹ, ㅁ, ㅇ)이 90% 이상 (ㄴ 단독 약 40%)"
+      ],
+      "transition_and_graph_studies": [
+        "음절 바이그램 조건부 확률 P(s_{t+1} | s_t) 기반 띄어쓰기/오탈자 교정 연구",
+        "자소 연쇄 전이 행렬 기반 한글 자판(두벌식·세벌식·천지인) 최적화 연구",
+        "끝말잇기 방향 그래프 위상 분석(강연결 요소 SCC, 단말 노드, 2-사이클 루프)",
+        "피터 노빅(Peter Norvig)의 영문 최대 우도 전이 그래프(E <-> R 수렴 루프)와 동일한 Functional Graph 원리 적용"
+      ]
+    },
+    "2_project_architecture": {
+      "main_script": "hangul_transition_graph.py",
+      "outputs": [
+        {
+          "file": "hangul_clean_v1.png",
+          "description": "버전 1: 각 음절에서 전이 확률이 가장 높은 단일 후속 음절(argmax)만 연결한 수렴 루프(Attractor) 그래프"
+        },
+        {
+          "file": "hangul_clean_v2.png",
+          "description": "버전 2: 임계 확률(min_prob) 이상의 다중 경로를 표시하고 전이 확률에 비례해 화살표 두께와 투명도를 조절한 네트워크"
+        }
+      ]
+    },
+    "3_troubleshooting_and_refinements": [
+      {
+        "issue": "한글 깨짐 현상 ('가' 또는 네모 박스 출력)",
+        "fix": "matplotlib.font_manager.addfont()로 시스템 TTF 폰트(Malgun Gothic, AppleGothic, NanumGothic)를 직접 로드하고 nx.draw_networkx_labels()에 font_family 인자를 명시적으로 전달"
+      },
+      {
+        "issue": "그래프 가독성 저하 (노드 및 라벨 겹침)",
+        "fix": "수렴 루프(Cycle) 노드를 중앙 허브로 고정하는 커스텀 레이아웃, 원형 도형 제거 및 타이포그래피 중심 디자인, 쌍방향 화살표 곡률 분리(arc3), 퍼센트 라벨 배경 박스(bbox) 적용"
+      }
+    ]
+  }
+}
